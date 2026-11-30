@@ -6,7 +6,7 @@ useSeoMeta({
   title: "Accueil",
   ogTitle: "H2T.club",
   description:
-    "Un réseau de relations bienveillantes autour de projets communs locaux : écologie, débats, radio, musique.",
+    "Un réseau de relations bienveillantes autour de projets communs locaux : débats, radio, musique.",
 });
 
 const tones: DuotoneTone[] = ["red", "violet", "sun", "blue", "red", "violet"];

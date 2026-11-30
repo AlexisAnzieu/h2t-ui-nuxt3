@@ -1,5 +1,13 @@
 import { eventHandler, send } from 'h3';
 
+// Recherche par titre dans le catalogue des bibliothèques de Montréal.
+// Le catalogue attend un terme encodé façon formulaire, puis deux fois de plus.
+const biblioLink = (title) => {
+    const term = new URLSearchParams([["", title]]).toString().slice(1);
+    const encoded = encodeURIComponent(encodeURIComponent(term));
+    return `https://biblio.montreal.ca/catalogue/fr-ca/recherche-simple/simple/86/-1/${encoded}/perso?language=fr-CA`;
+};
+
 export default eventHandler(async (req) => {
     const books = [
         {
@@ -15,7 +23,6 @@ export default eventHandler(async (req) => {
                 "essai",
                 "relations",
             ],
-            link: "https://www.amazon.ca/All-About-Love-New-Visions/dp/0060959479",
         },
         {
             title: "L'an 01",
@@ -30,7 +37,6 @@ export default eventHandler(async (req) => {
                 "politique",
                 "contestation",
             ],
-            link: "https://www.planetebd.com/bd/l-association/l-an-1/-/27892.html",
         },
         {
             title: "Croire aux fauves",
@@ -45,7 +51,6 @@ export default eventHandler(async (req) => {
                 "survie",
                 "relation homme-animal",
             ],
-            link: "https://www.leslibraires.ca/livres/croire-aux-fauves-nastassja-martin-9782072849787.html",
         },
         {
             title: "Ethnographie des mondes à venir",
@@ -60,7 +65,6 @@ export default eventHandler(async (req) => {
                 "cultures",
                 "prospective",
             ],
-            link: "https://www.amazon.ca/s?k=Ethnographie+des+mondes+à+venir+Descola",
         },
         {
             title: "La lumière vacillante",
@@ -69,7 +73,6 @@ export default eventHandler(async (req) => {
                 "Une saga familiale traversant les grands bouleversements du XXe siècle. Ce roman explore les thèmes de la mémoire, de la famille et de l'identité.",
             color: "purple",
             tags: ["saga familiale", "histoire", "mémoire", "identité", "XXe siècle"],
-            link: "https://www.leslibraires.ca/livres/la-lumiere-vacillante-nino-haratischwili-9782072996016.html",
         },
         {
             title: "La Longue Route",
@@ -84,7 +87,6 @@ export default eventHandler(async (req) => {
                 "spiritualité",
                 "récit autobiographique",
             ],
-            link: "https://www.amazon.ca/-/fr/Bernard-Moitessier-ebook/dp/B07FY7PRCC",
         },
         {
             title: "Comme si nous étions déjà libres",
@@ -99,7 +101,6 @@ export default eventHandler(async (req) => {
                 "liberté",
                 "activisme",
             ],
-            link: "https://www.amazon.ca/s?k=Comme+si+nous+étions+déjà+libres+Graeber",
         },
         {
             title: "La vague montante",
@@ -108,7 +109,6 @@ export default eventHandler(async (req) => {
                 "Un roman de science-fiction qui aborde la question du féminisme et des luttes pour l'égalité dans un monde futuriste.",
             color: "purple",
             tags: ["science-fiction", "féminisme", "dystopie", "égalité", "futur"],
-            link: "https://www.amazon.ca/s?k=La+vague+montante+Marion+Zimmer+Bradley",
         },
         {
             title: "Là où le feu et l'ours",
@@ -123,7 +123,6 @@ export default eventHandler(async (req) => {
                 "environnement",
                 "fiction climatique",
             ],
-            link: "https://www.leslibraires.ca/livres/la-ou-le-feu-et-l-corinne-morel-darleux-9782377292028.html",
         },
         {
             title: "Les Racines du ciel",
@@ -138,7 +137,6 @@ export default eventHandler(async (req) => {
                 "engagement",
                 "conservation",
             ],
-            link: "https://www.babelio.com/livres/Gary-Les-Racines-du-ciel/1616",
         },
         {
             title: "L'Art de la joie",
@@ -153,7 +151,6 @@ export default eventHandler(async (req) => {
                 "roman historique",
                 "liberté",
             ],
-            link: "https://www.leslibraires.ca/livres/l-art-de-la-joie-goliarda-sapienza-9782370551023.html",
         },
         {
             title: "Les Yeux dans les arbres",
@@ -162,7 +159,6 @@ export default eventHandler(async (req) => {
                 "L'histoire d'une famille missionnaire en Afrique qui découvre les complexités culturelles et environnementales du Congo.",
             color: "green",
             tags: ["Afrique", "colonialisme", "environnement", "culture", "mission"],
-            link: "https://www.amazon.ca/Poisonwood-Bible-Novel-Barbara-Kingsolver/dp/0060786507",
         },
         {
             title: "Le Mas Théotime",
@@ -171,7 +167,6 @@ export default eventHandler(async (req) => {
                 "Un roman pastoral et poétique dans lequel Bosco explore la relation de l'homme avec la terre et la ruralité provençale.",
             color: "green",
             tags: ["Provence", "ruralité", "terroir", "nature", "poésie"],
-            link: "https://www.leslibraires.ca/livres/le-mas-theotime-henri-bosco-9782070361687.html",
         },
         {
             title: "Le Pays des marées",
@@ -186,7 +181,6 @@ export default eventHandler(async (req) => {
                 "traditions",
                 "survie",
             ],
-            link: "https://www.amazon.ca/Hungry-Tide-Amitav-Ghosh/dp/0670082198",
         },
         {
             title: "La trahison d'Einstein",
@@ -195,7 +189,6 @@ export default eventHandler(async (req) => {
                 "Une exploration des dilemmes moraux d'Einstein, confronté aux conséquences de la bombe atomique et de la trahison de ses idéaux pacifistes.",
             color: "blue",
             tags: ["science", "éthique", "histoire", "physique", "pacifisme"],
-            link: "https://www.renaud-bray.com/Livre_Numerique_Produit.aspx?id=1515674&def=Trahison+d%27Einstein(La)%2cSCHMITT%2c+%c3%89RIC-EMMANUEL%2c9782226302199",
         },
         {
             title: "Le Vagabond des étoiles",
@@ -204,7 +197,6 @@ export default eventHandler(async (req) => {
                 "L'histoire captivante d'un homme emprisonné qui échappe à sa réalité en voyageant mentalement dans le temps et l'espace.",
             color: "purple",
             tags: ["prison", "voyage mental", "aventure", "spiritualité", "évasion"],
-            link: "https://www.amazon.ca/-/fr/JACK-LONDON/dp/2859406816",
         },
         {
             title: "La Fête au bouc",
@@ -213,7 +205,6 @@ export default eventHandler(async (req) => {
                 "Un roman intense et historique qui dépeint la dictature de Trujillo en République Dominicaine à travers les yeux de plusieurs personnages.",
             color: "purple",
             tags: ["dictature", "Amérique latine", "politique", "histoire", "pouvoir"],
-            link: "https://www.renaud-bray.com/Livres_Produit.aspx?id=562193&def=F%c3%aate+au+bouc(La)%2cVARGAS+LLOSA%2c+MARIO%2c9782070314126",
         },
         {
             title: "Aucune bête aussi féroce",
@@ -222,9 +213,8 @@ export default eventHandler(async (req) => {
                 "Les mémoires d'un ancien criminel qui plonge dans les rouages de la criminalité et de la rédemption, offrant un regard brut et réaliste.",
             color: "purple",
             tags: ["crime", "prison", "rédemption", "autobiographie", "société"],
-            link: "https://www.amazon.ca/No-Beast-Fierce-Edward-Bunker/dp/1842432664",
         },
-    ];
+    ].map((book) => ({ ...book, link: biblioLink(book.title) }));
 
     const { limit } = getQuery(req)
     if (!isNaN(limit) && limit > 0) {

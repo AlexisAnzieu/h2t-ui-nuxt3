@@ -1,8 +1,8 @@
 <script setup lang="ts">
 useSeoMeta({
-  title: "Transition",
-  ogTitle: "H2T.transition",
-  description: "Initiatives écologiques et solidaires soutenues par la communauté H2T",
+  title: "Local",
+  ogTitle: "H2T.local",
+  description: "Initiatives solidaires soutenues par la communauté H2T",
 });
 
 interface Initiative {
@@ -20,14 +20,6 @@ const initiatives: Initiative[] = [
     description:
       "Nous hébergeons des ateliers de la Fresque du Climat. Depuis fin 2018, l'association œuvre pour embarquer individus et organisations dans la transition, en diffusant une compréhension partagée du défi climatique, en France et dans plus de 40 pays. Le nombre de personnes sensibilisées double tous les 5 mois.",
     link: "https://fresqueduclimat.org/",
-    linkLabel: "En savoir plus",
-  },
-  {
-    title: "Les Primitifs",
-    tag: "Formation",
-    description:
-      "Certains membres participent activement à ces formations. Depuis 2007, Les Primitifs vont au-delà du cours de survie : remplacer la peur et les mythes par des connaissances, des traditions et une curiosité contagieuse. Les tarifs sont maintenus au plus bas, l'objectif étant la diffusion.",
-    link: "https://www.lesprimitifs.ca/nos-formations",
     linkLabel: "En savoir plus",
   },
   {
@@ -58,7 +50,7 @@ const initiatives: Initiative[] = [
     title: "Les Compagnons Maraîchers·ères",
     tag: "Bénévolat",
     description:
-      "Des équipes de volontaires de la ville, organisées et motivées, qui viennent prêter main-forte ponctuellement sur des fermes écologiques de proximité.",
+      "Des équipes de volontaires de la ville, organisées et motivées, qui viennent prêter main-forte ponctuellement sur des fermes de proximité.",
     link: "https://compagnonsmaraichers.org/",
     linkLabel: "Voir le site",
   },
@@ -79,12 +71,12 @@ const tilts = ["-rotate-[1.5deg]", "rotate-[1.2deg]", "rotate-[-0.8deg]", "rotat
 <template>
   <div>
     <UiPageHeader
-      egg="transition"
+      egg="local"
       :lines="['Agir local,', 'ensemble.']"
       :accent="1"
     >
       Ateliers, formations, ressources et partenaires : le tableau d'affichage
-      des initiatives écologiques et solidaires que la communauté porte ou
+      des initiatives solidaires que la communauté porte ou
       soutient.
     </UiPageHeader>
 
