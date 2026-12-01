@@ -1,18 +1,26 @@
 {
-  "name": "nuxt-app",
+  "name": "h2t-club",
+  "version": "1.0.0",
   "private": true,
+  "description": "Site de H2T.club, la plateforme intra-communautaire du Plateau-Mont-Royal",
+  "license": "MIT",
+  "homepage": "https://www.h2t.club",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AlexisAnzieu/h2t-ui-nuxt3.git"
+  },
   "type": "module",
   "scripts": {
-    "build": "nuxt build",
     "dev": "nuxt dev",
-    "generate": "nuxt generate",
+    "build": "nuxt build",
     "preview": "nuxt preview",
+    "generate": "nuxt generate",
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
     "nuxt": "^3.13.0",
-    "vue": "latest",
-    "vue-router": "latest"
+    "vue": "^3.5.10",
+    "vue-router": "^4.4.5"
   },
   "devDependencies": {
     "@nuxtjs/tailwindcss": "^6.12.1"

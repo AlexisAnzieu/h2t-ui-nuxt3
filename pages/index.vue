@@ -24,8 +24,8 @@ const questionLink = mailto("Je souhaite poser une question sur H2T");
       locaux. Un forum de partage de biens, de services et d'idées, dans un
       cercle restreint.
       <template #actions>
-        <UiButton to="/eggs/set-dj" icon="arrow-right" size="lg">
-          Explorer les projets
+        <UiButton to="/eggs/initiative" icon="arrow-right" size="lg">
+          Explorer les initiatives
         </UiButton>
         <UiButton :href="questionLink" variant="secondary" size="lg">
           Nous écrire
