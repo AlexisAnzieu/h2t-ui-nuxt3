@@ -22,46 +22,39 @@ export const homeItem: NavItem = {
 
 export const eggs: NavItem[] = [
   {
-    label: "local",
+    label: "initiative",
     number: "01",
     caption: "Solidaire ou d'ici",
-    image: "/images/nav/local.jpg",
-    to: "/eggs/local",
+    image: "/images/nav/initiative.jpg",
+    to: "/eggs/initiative",
   },
   {
-    label: "musique",
+    label: "set dj",
     number: "02",
     caption: "Soirées musicales",
     image: "/images/nav/boiler.jpg",
-    to: "/eggs/musique",
-  },
-  {
-    label: "partage",
-    number: "03",
-    caption: "Échange de biens",
-    image: "/images/nav/market.jpg",
-    href: "https://www.partage.club/",
+    to: "/eggs/set-dj",
   },
   {
     label: "balados",
-    number: "04",
+    number: "03",
     caption: "Balado sans filtre",
     image: "/images/nav/talk.jpg",
     to: "/eggs/balados",
   },
   {
-    label: "apprendre",
-    number: "05",
-    caption: "Ateliers & savoirs",
-    image: "/images/nav/teach.jpg",
-    to: "/eggs/apprendre",
-  },
-  {
     label: "theque",
-    number: "06",
+    number: "04",
     caption: "Bibliothèque partagée",
     image: "/images/nav/theque.jpg",
     to: "/eggs/theque",
+  },
+  {
+    label: "sortir",
+    number: "05",
+    caption: "À Montréal et au Québec",
+    image: "/images/nav/calendar.jpg",
+    to: "/eggs/sortir",
   },
 ];
 

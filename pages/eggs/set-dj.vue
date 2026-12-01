@@ -2,8 +2,8 @@
 import { mailto } from "~/data/navigation";
 
 useSeoMeta({
-  title: "Musique",
-  ogTitle: "H2T.musique",
+  title: "Set DJ",
+  ogTitle: "H2T.set dj",
   description: "Projets musicaux récurrents du réseau communautaire H2T",
   ogImage: "/images/facebook-logo-OG-boiler.png",
 });
@@ -122,7 +122,7 @@ const typeStyle = {
 <template>
   <div>
     <UiPageHeader
-      egg="musique"
+      egg="set dj"
       :lines="['Le son', 'du Plateau']"
       :accent="1"
     >
