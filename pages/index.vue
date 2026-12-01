@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { eggs, mailto, CONTACT_EMAIL, SOURCE_URL } from "~/data/navigation";
-import type { DuotoneTone } from "~/components/ui/UiDuotone.vue";
 
 useSeoMeta({
   title: "Accueil",
@@ -9,7 +8,6 @@ useSeoMeta({
     "Un réseau de relations bienveillantes autour de projets communs locaux : débats, radio, musique.",
 });
 
-const tones: DuotoneTone[] = ["red", "violet", "sun", "blue", "red", "violet"];
 const questionLink = mailto("Je souhaite poser une question sur H2T");
 </script>
 
@@ -47,43 +45,7 @@ const questionLink = mailto("Je souhaite poser une question sur H2T");
         </p>
       </div>
 
-      <div class="grid gap-5 md:grid-cols-3 md:gap-6">
-        <NuxtLink
-          v-for="(egg, i) in eggs"
-          :key="egg.label"
-          :to="egg.to ?? egg.href"
-          :target="egg.href ? '_blank' : undefined"
-          class="group relative block aspect-[4/3] border-2 border-ink shadow-hard-lg transition-[transform,box-shadow] duration-200 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[12px_12px_0_0_#170D24] md:aspect-auto md:min-h-[15rem]"
-          :class="{
-            'md:col-span-2 md:row-span-2': i === 0,
-            // Comble la dernière ligne quand il y manque une tuile
-            'md:col-span-2': i === eggs.length - 1 && eggs.length % 3 === 2,
-          }"
-        >
-          <UiDuotone :src="egg.image" :tone="tones[i]" reveal />
-          <div
-            class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent"
-            aria-hidden="true"
-          />
-          <span
-            class="absolute left-3 top-3 border-2 border-ink bg-paper-50 px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider"
-          >
-            N°{{ egg.number }} ✺ {{ egg.caption }}
-          </span>
-          <div class="absolute inset-x-0 bottom-0 flex [container-type:inline-size] items-end justify-between gap-3 p-4 text-white md:p-5">
-            <span
-              class="min-w-0 font-display font-black uppercase leading-[0.82] font-condensed"
-              :class="i === 0 ? 'text-[clamp(3rem,19cqw,8.5rem)]' : 'text-5xl'"
-              >.{{ egg.label }}</span
-            >
-            <span
-              class="grid h-11 w-11 shrink-0 place-items-center border-2 border-ink bg-sun text-ink transition-transform duration-300 group-hover:-rotate-12"
-            >
-              <UiIcon :name="egg.href ? 'arrow-up-right' : 'arrow-right'" :size="20" />
-            </span>
-          </div>
-        </NuxtLink>
-      </div>
+      <EggsNest :items="eggs" />
     </section>
 
     <!-- Manifeste -->
